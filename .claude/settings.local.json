@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.hvaderibio.is)",
+      "WebFetch(domain:www.kino.dk)",
+      "WebFetch(domain:www.grandteatret.dk)",
+      "WebFetch(domain:grandteatret.dk)",
+      "WebSearch",
+      "WebFetch(domain:api.kino.dk)",
+      "WebFetch(domain:www.nordiskfilmbiografer.dk)",
+      "WebFetch(domain:www.nfbio.dk)",
+      "WebFetch(domain:www.empirebio.dk)",
+      "Bash(npx sv create:*)",
+      "Bash(npm install:*)",
+      "Bash(curl:*)",
+      "Bash(node -e:*)",
+      "Bash(node:*)",
+      "Bash(npx svelte-kit sync:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run dev:*)",
+      "WebFetch(domain:www.dfi.dk)",
+      "WebFetch(domain:billet.empirebio.dk)",
+      "WebFetch(domain:www.cinemaxxteatre.dk)",
+      "WebFetch(domain:www.biografenvue.dk)"
+    ]
+  }
+}
