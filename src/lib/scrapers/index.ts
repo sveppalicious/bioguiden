@@ -1,11 +1,13 @@
 import type { Screening } from '../types.js';
 import { getShowtimes as getNFBioShowtimes } from './nfbio.js';
 import { getShowtimes as getEbilletShowtimes } from './ebillet.js';
+import { getShowtimes as getVueShowtimes } from './vue.js';
 
 export async function getAllShowtimes(): Promise<Screening[]> {
 	const results = await Promise.allSettled([
 		getNFBioShowtimes(),
-		getEbilletShowtimes()
+		getEbilletShowtimes(),
+		getVueShowtimes()
 	]);
 
 	const allScreenings: Screening[] = [];
