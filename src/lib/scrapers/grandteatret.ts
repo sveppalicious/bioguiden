@@ -1,5 +1,6 @@
 import { load } from 'cheerio';
 import type { Cinema, Screening } from '../types.js';
+import { copenhagenOffset } from '../utils.js';
 
 const CINEMA: Cinema = {
 	id: 'grandteatret',
@@ -46,8 +47,10 @@ export async function getShowtimes(): Promise<Screening[]> {
 		const timeParts = timeText.split(':');
 		if (timeParts.length !== 2) return;
 
+		const naive = new Date(`${year}-${month}-${day}T12:00:00Z`);
+		const offset = copenhagenOffset(naive);
 		const startTime = new Date(
-			`${year}-${month}-${day}T${timeParts[0].padStart(2, '0')}:${timeParts[1].padStart(2, '0')}:00+01:00`
+			`${year}-${month}-${day}T${timeParts[0].padStart(2, '0')}:${timeParts[1].padStart(2, '0')}:00${offset}`
 		);
 
 		if (isNaN(startTime.getTime())) return;

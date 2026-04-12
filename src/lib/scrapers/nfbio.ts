@@ -1,5 +1,6 @@
 import { load } from 'cheerio';
 import type { Cinema, Screening } from '../types.js';
+import { copenhagenOffset } from '../utils.js';
 
 const BASE_URL = 'https://www.nfbio.dk';
 const CITY = 'storkobenhavn';
@@ -177,8 +178,10 @@ async function fetchMovieScreenings(movie: NFBioMovie): Promise<Screening[]> {
 								const minutes = parseInt(timeParts[1]);
 								if (isNaN(hours) || isNaN(minutes)) return;
 
-								// Build full datetime
-								const startTime = new Date(`${dateStr}T${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:00+01:00`);
+								// Build full datetime with correct DST offset
+								const naive = new Date(`${dateStr}T12:00:00Z`);
+								const offset = copenhagenOffset(naive);
+								const startTime = new Date(`${dateStr}T${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:00${offset}`);
 
 								// Parse version info for format and language
 								const is3D = version.includes('3D');
